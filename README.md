@@ -12,3 +12,8 @@ uv init --no-workspace
 uv sync
 uv lock
 uv run pip-audit
+
+# Run
+
+./run_main.sh
+./run_failure.sh
