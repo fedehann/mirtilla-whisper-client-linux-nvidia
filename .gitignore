@@ -1,0 +1,8 @@
+client_env.py
+client_log.txt
+__pycache__/*
+test_input_audio.py
+nvidia-binaries/*
+.env
+*.wav
+*.mp3
