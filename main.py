@@ -5,7 +5,7 @@ import ai_refinements_client as ref
 import time
 import utility_functions as ut
 import asyncio 
-from openai import NotGiven
+from openai import NotGiven, BadRequestError
 import base64
 import json
 import zlib
@@ -587,7 +587,14 @@ def run_elaboration(r):
 
     try:
         ut.log_message("Summarization started", elab_id)
-        result = ut.run_completion(messages)
+        try:
+            result = ut.run_completion(messages)
+        except BadRequestError as img_err:
+            # Fallback to text-only summarization if there are troubles with URLs
+            ut.log_message("Image download failed, retrying without images", elab_id)
+            send_server_log("Image download failed, retrying without images", "async_warning", elab_id, int(r["account_cd"]), traceback=str(img_err))
+            messages[1]["content"] = [c for c in messages[1]["content"] if c.get("type") != "image_url"]
+            result = ut.run_completion(messages)
         title, text_fin = ref.meeting_split_title(result["text"])
         emb_input = f"""# {title}
 

@@ -165,29 +165,29 @@ async def limited_embedding(inp, account_cd):
         try:
             return await _get_single_embedding(client_emb_async, inp, account_cd)
         except APIConnectionError:
-            asyncio.sleep(0.1)
+            await asyncio.sleep(0.1)
             try:
                 return await _get_single_embedding(client_emb_async, inp, account_cd)
             except APIConnectionError:
-                asyncio.sleep(0.3)
+                await asyncio.sleep(0.3)
                 try:
                     return await _get_single_embedding(client_emb_async, inp, account_cd)
                 except APIConnectionError:
-                    asyncio.sleep(1)
+                    await asyncio.sleep(1)
                     return await _get_single_embedding(client_emb_async, inp, account_cd)        
     except RateLimitError:
         try:
             return await _get_single_embedding(client_emb_alt_async, inp, account_cd)
         except APIConnectionError:
-            asyncio.sleep(0.1)
+            await asyncio.sleep(0.1)
             try:
                 return await _get_single_embedding(client_emb_alt_async, inp, account_cd)
             except APIConnectionError:
-                asyncio.sleep(0.3)
+                await asyncio.sleep(0.3)
                 try:
                     return await _get_single_embedding(client_emb_alt_async, inp, account_cd)
                 except APIConnectionError:
-                    asyncio.sleep(1)
+                    await asyncio.sleep(1)
                     return await _get_single_embedding(client_emb_alt_async, inp, account_cd)
 
     
